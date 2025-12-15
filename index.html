@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>잊힌 단어의 방: 디지털 언어 박물관</title>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Noto+Serif+KR:wght@200..900&display=swap" rel="stylesheet">
+
+	<style>
+
+.fade-star {animation: fadeLoop 4s ease-in-out infinite;}
+
+		.d1 { animation-duration: 3.0s; }
+		.d2 { animation-duration: 2.5s; }
+		.d3 { animation-duration: 3.3s; }
+		.d4 { animation-duration: 3.8s; }
+		.d5 { animation-duration: 4.0s; }
+		.d6 { animation-duration: 2.7s; }
+	 
+@keyframes fadeLoop {
+  0% { opacity: 0.2; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.2; }
+}
+.fade-header {animation: fadeLoop1 4s ease-in-out infinite;}
+
+@keyframes fadeLoop1 {
+  0% { opacity: 0.66;text-shadow: 0 0 8px rgba(255,255,255,0.25); }
+  50% { opacity: 0.9;text-shadow: 0 0 12px rgba(255,255,255,0.5), 0 0 15px rgba(255,255,255,0.25); }
+  100% { opacity: 0.66;text-shadow: 0 0 8px rgba(255,255,255,0.25); }
+}
+
+	.header-star1{position: absolute;top: -200px;left: calc(50% - 700px);width: 600px;height: auto;opacity: 0.9;pointer-events: none;z-index: 1;animation-delay: 0.2s;}
+	.header-star2{position: absolute;top: +100px;left: calc(50% - 750px);width: 200px;height: auto;opacity: 0.9;pointer-events: none;z-index: 1;animation-delay: 0s;}
+	.header-star3{position: absolute;top: +150px;left: calc(50% + 400px);width: 200px;height: auto;opacity: 0.9;pointer-events: none;z-index: 1;animation-delay: 0.9s;}
+	.header-star4{position: absolute;top: +500px;left: calc(50% + 500px);width: 500px;height: auto;opacity: 0.9;pointer-events: none;z-index: 1;animation-delay: 1.2s;}
+	.header-star5{position: absolute;top: +600px;left: calc(50% - 450px);width: 150px;height: auto;opacity: 0.9;pointer-events: none;z-index: 1;animation-delay: 0.5s;}
+	.header-star6{position: absolute;top: +700px;left: calc(50% - 350px);width: 300px;height: auto;opacity: 0.9;pointer-events: none;z-index: 1;animation-delay: 0.7s;}
+	.header-star7{position: absolute;top: +850px;left: calc(50% - 850px);width: 100px;height: auto;opacity: 0.9;pointer-events: none;z-index: 1;animation-delay: 1.5s;}
+	.header-star8{position: absolute;top: +950px;left: calc(50% + 400px);width: 200px;height: auto;opacity: 0.9;pointer-events: none;z-index: 1;animation-delay: 1.8s;}
+
+	.back-star1{position: absolute;top: +80px;left: calc(50% + 20px);width: 80px;height: auto;opacity: 0.9;pointer-events: none;z-index: 1;}
+	.back-star2{position: absolute;top: +850px;left: calc(50% + 550px);width: 80px;height: auto;opacity: 0.9;pointer-events: none;z-index: 1;}
+	.back-star3{position: absolute;top: 350px;left: calc(50% + 110px);width: 120px;height: auto;opacity: 0.9;pointer-events: none;z-index: 1;}
+	.back-star4{position: absolute;top: 50px;left: calc(50% + 600px);width: 50px;height: auto;opacity: 0.5;pointer-events: none;z-index: 1;}
+
+	.meaning-ink1{position: absolute;top: calc(1% - 450px);left: calc(55% - 25px);width: 800px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.meaning-1{position: absolute;top: calc(16% - 450px);left: calc(1% - 25px);width: 600px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.meaning-3{position: absolute;top: calc(30% - 0px);left: calc(60% - 0px);width: 700px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.meaning-3-1{position: absolute;top: calc(42% - 0px);left: calc(1% - 25px);width: 350px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.meaning-4-1{position: absolute;top: calc(50% + 25px);left: calc(70% - 125px);width: 650px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.meaning-4{position: absolute;top: calc(55% + 25px);left: calc(1% - 50px);width: 1500px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.meaning-ink-2{position: absolute;top: calc(57% + 50px);left: calc(30% - 50px);width: 750px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.meaning-3-2{position: absolute;top: calc(75% + 75px);left: calc(50% - 25px);width: 900px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+
+	.letter-1{position: absolute;top: calc(10% - 125px);left: calc(1% - 50px);width: 600px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.letter-2{position: absolute;top: calc(3% - 50px);left: calc(85% - 50px);width: 300px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.letter-3{position: absolute;top: calc(5% - 85px);left: calc(35% + 50px);width: 1250px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.letter-4{position: absolute;top: calc(25% + 25px);left: calc(1% - 25px);width: 400px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.letter-5{position: absolute;top: calc(35% + 125px);left: calc(20% - 55px);width: 900px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.letter-6{position: absolute;top: calc(40% - 100px);left: calc(80% + 50px);width: 300px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.letter-7{position: absolute;top: calc(55% - 100px);left: calc(30% - 25px);width: 1250px;height: auto;opacity: 0.65;pointer-events: none;z-index: 1;}
+
+	.letter-8{position: absolute;top: calc(55% - 150px);left: calc(1% - 25px);width: 1350px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.letter-9{position: absolute;top: calc(70% - 150px);left: calc(80% - 75px);width: 400px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.letter-10{position: absolute;top: calc(80% + 25px);left: calc(40% + 0px);width: 950px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.letter-11{position: absolute;top: calc(90% + 0px);left: calc(1% - 25px);width: 400px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+
+	.ritual1, .ritual-video-1{position: absolute;top: calc(1% - 25px);left: calc(5% - 25px);width: 600px;height: 1800;pointer-events: none; object-fit: cover}
+
+	.media-swap{position: absolute; inset: 0;z-index: 0;}
+	.ritual1{opacity: 1;transition: opacity 1.5s ease; z-index: 2;}
+	.ritual-video-1{opacity: 0;transition: opacity 1.5s ease; z-index: 1;}
+
+
+	.ritual-2, .ritual-video-2{position: absolute;top: calc(15% - 25px);left: calc(30% - 75px);width: 1200px;height: auto;opacity: 1;pointer-events: none;z-index: 1;}
+
+	.ritual-2{opacity: 1;transition: opacity 1.5s ease; z-index: 2;}
+	.ritual-video-2{opacity: 0;transition: opacity 1.5s ease; z-index: 1;}
+
+	.ritual-3, .ritual-video-3{position: absolute;top: calc(40% - 75px);left: calc(1% - 300px);width: 1000px;height: auto;opacity: 1;pointer-events: none;z-index: 2;}
+
+	.ritual-2{opacity: 1;transition: opacity 1.5s ease; z-index: 2;}
+	.ritual-video-3{opacity: 0;transition: opacity 1.5s ease; z-index: 1;}
+
+	.ritual-4, .ritual-video-4{position: absolute;top: calc(70% - 75px);left: calc(1% - 75px);width: 650px;height: auto;opacity: 1;pointer-events: none;z-index: 1;transform: rotate(-30deg);}
+
+	.ritual-2{opacity: 1;transition: opacity 1.5s ease; z-index: 2;}
+	.ritual-video-4{opacity: 0;transition: opacity 1.5s ease; z-index: 1;}
+
+	.ritual-5{position: absolute;top: calc(70% - 25px);left: calc(35% - 25px);width: 1250px;height: auto;opacity: 1;pointer-events: none;z-index: 1;transform: rotate(15deg);}
+
+
+	.footer-light-1{position: absolute;top: calc(40% - 0px);left: calc(50%);transform: translateX(-50%);width: 300px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.footer-light-2{position: absolute;top: calc(60% - 0px);left: calc(50%);transform: translateX(-50%);width: 500px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.footer-light-3{position: absolute;top: calc(75% - 100px);left: calc(50%);transform: translateX(-50%);width: 700px;height: auto;opacity: 1;pointer-events: none;z-index: 0;}
+
+	.footer-light{animation: fadeLoop 3s ease-in-out infinite;}
+
+@keyframes fadeLoop {
+  0% { opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+
+
+	.header-div{display: inline-block;overflow: hidden}
+	.header-ani{animation: reveal 1s ease-out forwards;}
+
+	@keyframes reveal {
+  0% {clip-path: inset(0 100% 0 0);}
+  100% {clip-path: inset(0 0 0 0);}
+}
+
+	h2{
+  font-family: "Noto Serif KR", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 3.3rem;
+}
+
+	h1{
+  font-family: "Noto Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+	html, body{margin: 0;padding: 0}
+	header{padding-top: 400px;padding-bottom: 600px;}
+	h1{margin: 0;color: white;text-align: left;font-size: 6.5rem}
+	h2{margin: 0;color: white;text-align: center;padding-top: 200px;padding-bottom: 600px}
+	p{margin-top: 0;}
+
+
+
+
+		.header-con{background: black;overflow: hidden;position: relative;}
+		.header-h1-p{width: 1000px;margin-left: 400px;z-index: 2}
+		.header-p{font-family: Noto Sans;font-size: 2.8rem;font-weight: 450;color: white;}
+		.colon{font-weight: 400; font-size: 4.5rem}
+
+		.section-con{overflow: hidden;position: relative;}
+		.section-main{padding-left: 10px;padding-top: 300px;font-family: Noto Serif KR; font-weight: 900;font-size: 4rem;writing-mode: vertical-rl;letter-spacing: 1.2rem;z-index: 2}
+		.section-font{font-family: Noto Serif KR;font-weight: 500;font-size: 2.5rem;color: white;}
+		.section-font2{font-family: Noto Serif KR;font-weight: 500;font-size: 2.5rem;color: black;z-index: 1}
+		.section-gradient{background: linear-gradient(black,white);}
+		.section-gradient2{background: linear-gradient(black 0%,black 25%,white 100%);height: 200px}
+		.section-gradient3{background: linear-gradient(white,black);}
+		.section-gradient4{background: linear-gradient(white 1%,black 90%,black 100%);}
+		.bottom-spacing{padding-bottom: 400px; padding-left: 400px}
+		.header-end{padding-bottom: 2800px; padding-left: 400px}
+
+		.one-spacing{padding-bottom: 40px; padding-left: 400px}
+
+		.meaning-right{margin-left: 55%;padding-top: 20px;position: relative;}
+		.meaning-right-one{margin-left: 60%;padding-top: 60px;font-size: 2rem;position: relative;}
+		.meaning-right-two{margin-left: 45%;padding-top: 120px;font-size: 2rem;position: relative;}
+		.meaning-right-thr{margin-left: 45%;font-size: 2.5rem;position: relative;}
+		.meaning-right-one-end{margin-left: 60%;padding-top: 60px;font-size: 2rem;padding-bottom: 400px;position: relative;}
+		.meaning-left-one{margin-left: 300px;padding-top: 550px;font-weight: 700}
+		.meaning-left-two{margin-left: 300px;padding-top: 50px;font-weight: 550;z-index: 2;position: relative;}
+		.meaning-left-thr{margin-left: 300px;padding-top: 0px;font-weight: 550;font-size: 2rem;position: relative;}
+
+		.letter-back{background-image: url(letterback2.png);background-size: auto;background-repeat: repeat;position: relative;overflow: hidden;}
+
+		.letter-back::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(to bottom, white, rgba(255,255,255,0));
+  pointer-events: none;
+}
+
+.letter-back::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(to top, white, rgba(255,255,255,0));
+  pointer-events: none;
+}
+
+		.letter-part-end{margin-left: 300px;padding-top: 0px;font-weight: 550;font-size: 2rem;padding-bottom: 600px}
+
+		.weatherback{background-image: url(weather-back2.png);background-size: cover;background-repeat: repeat-y;}
+
+				.weather-back2::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(to bottom, white, rgba(255,255,255,0));
+  pointer-events: none;
+}
+
+.weather-back2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(to top, white, rgba(255,255,255,0));
+  pointer-events: none;
+}
+
+		.ritual-section{position: relative;background: black;overflow: hidden;}
+		.ritual-h6{padding-left: 10px;font-family: Noto Serif KR; font-weight: 900;font-size: 4rem;writing-mode: vertical-rl;letter-spacing: 1.2rem;color: #FFEC95;padding-top: 300px;z-index: 2;position: relative;}
+		.ritual-p{margin-left: 45%;font-size: 2.5rem;color: #FFEC95;position: relative;top: -125px;z-index: 2;position: relative;}
+		.ritual-left{margin-left: 300px;padding-top: 450px;font-weight: 600;color: white;z-index: 2;position: relative;}
+		.ritual-left2{margin-left: 300px;padding-top: 65px;font-size: 2.5rem;color: white;z-index: 2;position: relative;}
+		.ritual-left3{font-size: 1.9rem;margin-left: 25px;position: relative;top: 5px;z-index: 2;position: relative;}
+		.ritual-end{padding-bottom: 600px;margin-left: 300px;padding-top: 65px;font-size: 2.5rem;color: white; margin-bottom: 0;z-index: 2;position: relative;}
+
+
+		
+		.footer1{margin: 0;color: white;text-align: center;padding-top: 4500px;padding-bottom: 500px; z-index: 2}
+		.footer2{margin: 0;color: white;text-align: center;padding-bottom: 200px;z-index: 2}
+
+	
+	</style>
+
+</head>
+
+<body>
+	<nav>
+	</nav>
+	<header class="header-con">
+	<div>
+		<img src="header-star.png" class="header-star1 fade-star d1">
+		<img src="header-star.png" class="header-star2 fade-star d2">
+		<img src="header-star.png" class="header-star3 fade-star d4">
+		<img src="header-star.png" class="header-star4 fade-star d3">
+		<img src="header-star.png" class="header-star5 fade-star d5">
+		<img src="header-star.png" class="header-star6 fade-star d2">
+		<img src="header-star.png" class="header-star7 fade-star d6">
+		<img src="header-star.png" class="header-star8 fade-star d4">
+		<img src="header-star.png" class="back-star1 fade-star">
+		<img src="header-star.png" class="back-star2 fade-star">
+		<img src="header-star.png" class="back-star3 fade-star">
+		<img src="header-star.png" class="back-star4 fade-star">
+	</div>
+
+		<div class="header-h1-p fade-header">
+			<h1 class="">잊힌 단어의 방</h1>
+			<p class="header-p"> <span class="colon">:</span> 
+			사라진 말들을 다시 불러오는 디지털 언어 박물관</p>
+		</div>
+	</header>
+
+	<section class="section-gradient section-con"> <!--잊힌 단어의 방@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@잊힌 단어의 방--> 
+		<h2>잊힌 단어의 방의 오신 것을 환영합니다.</h2>
+		<div class="section-font">
+			<p class="bottom-spacing">한 단어가 사라질 때,<br>그 시대의 온도도 함께 사라집니다.
+			</p>
+			<p class="one-spacing">편지 끝의 인사,</p>
+			<p class="one-spacing">누군가의 입 끝에서 자주 머물던 말,</p>
+			<p class="bottom-spacing">대화의 호흡을 느리게 만들어 주던 표현들.</p>
+			<p class="bottom-spacing">이제 그 단어들은 검색하지 않는 어휘가 되었고,<br>누군가의 기억 속에서만 희미하게 살아 있습니다.</p>
+			<p class="header-end">이곳은 ‘사라진 단어’를 전시하는 방입니다.</p>
+		</div>
+
+
+	</section> 
+
+	<section class="section-con"> <!--의미의 흔적@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@의미의 흔적-->
+	<div>
+			<img src="meaning-ink.png" class="meaning-ink1">
+			<img src="meaning-1.png" class="meaning-1">
+			<img src="meaning-3.png" class="meaning-3">
+			<img src="meaning-3-1.png" class="meaning-3-1">
+			<img src="meaning-4-1.png" class="meaning-4-1">
+			<img src="meaning-4.png" class="meaning-4">
+			<img src="meaning-ink-2.png" class="meaning-ink-2">
+			<img src="meaning-3-2.png" class="meaning-3-2">
+		</div>
+	<h3 class="section-main">의미의 흔적</h3>
+		<div class="section-font2">
+			<p class="meaning-right"><span>말에는 태도와 시대가 깃는다.<br>이 방은 ‘품격의 언어'가 사라진 자리다.</span></p>
+	<p class="meaning-left-one"><span>온당치 않다</span></p>
+		<p class="meaning-left-two">‘마땅치 않다’의 옛형.<br>어떤 상태나 행위가 적절하거나 알맞지 않음을 담고 있다.</p>
+			<p class="meaning-right-two">학술논문에서 “그것을 지금의 시점으로 비판하면 <br>온당치 않다.”라는 문장이 2021 년 발표 글에서 등장.</p>
+	<p class="meaning-left-one">여감치 않다</p>
+		<p class="meaning-left-two">‘마음에 들지 않는다/알맞지 않다’의 문어적 표현. </p>
+			<p class="meaning-right-one">문학주석 내<br>“사랑놀음은 당치 않다면서...”</p>
+	<p class="meaning-left-one">살펴 가게</p>
+		<p class="meaning-left-two">따뜻한 작별 인사<br>“조심히 다녀가라"의 의미로 자주 쓰이던 문형.</p>
+			<p class="meaning-right-one">인사말 연구 문헌에서 과거형 인사로 소개.<br>1940-50년대 어체 기록: “그럼 살펴 가게.”</p>
+	<p class="meaning-left-one">아득하다</p>
+		<p class="meaning-left-two">원래는 ‘거리감'을 넘어 ‘그리움'의 뜻으로 쓰임.</p>
+			<p class="meaning-right-one">1910년 소설<br>“그날이 아득하도다.”</p>	
+	<p class="meaning-left-one">심히도다</p>
+		<p class="meaning-left-two">‘매우 그렇다'의 격식형 감탄.</p>
+			<p class="meaning-right-one-end">19세기 서간<br>“그 정이 심히도다.”</p>
+		</div>
+
+	</section> <!--의미의 흔적@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@의미의 흔적-->
+
+	<section class="section-con letter-back"> <!--편지의 시간@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@편지의 시간-->
+		
+		<div>
+			<img src="letter-1.png" class="letter-1">
+			<img src="letter-2.png" class="letter-2">
+			<img src="letter-3.png" class="letter-3">
+			<img src="letter-4.png" class="letter-4">
+			<img src="letter-5.png" class="letter-5">
+			<img src="letter-6.png" class="letter-6">
+			<img src="letter-7.png" class="letter-7">
+			<img src="letter8.png" class="letter-8">
+			<img src="letter-9.png" class="letter-9">
+			<img src="letter-10.png" class="letter-10">
+			<img src="letter-11.png" class="letter-11">
+		</div>
+
+		<h4 class="section-main">편지의 시간</h4>
+			<div class="section-font2">
+				<p class="meaning-right"><span>한때 우리는 손으로 안부를 전했다.<br>그 느린 문장 속엔 ‘시간의 예의'가 있었다.</span></p>
+		<p class="meaning-left-one">평안히</p>
+			<p class="meaning-left-two">오래된 편지의 마지막 인사말. <br>‘편히 쉬세요’보다 느리고 따뜻하다.<br>이제는 거의 편지 속에만 남아 있는 단어.</p>
+				<p class="meaning-left-thr">1990년대 말 개인 일기장이나 <br>부모 세대의 손편지에서 자주 발견됨.</p>
+		<p class="meaning-left-one">강녕하시라</p>
+			<p class="meaning-left-two">‘몸과 마음이 편안하시길’의 뜻.<br>조선 후기 서간문에서 자주 등장.</p>
+				<p class="meaning-left-thr">19세기 가문의 편지집에서 발견.</p>
+		<p class="meaning-left-one">건안하시오</p>
+			<p class="meaning-left-two">‘몸이 평안하시길 바랍니다’의 정중한 말. <br>근대 초 신문 칼럼에 남아 있음.</p>
+				<p class="meaning-left-thr">1920년대 《매일신보》 <br>서간체 기고문 중.</p>
+		<p class="meaning-left-one">무탈하시오</p>
+			<p class="meaning-left-two">‘별 탈 없이 지내시길.’</p>
+				<p class="meaning-left-thr">1980년대 손편지<br>“그간 무탈하시길 빕니다.”</p>		
+		<p class="meaning-left-one">안녕강녕하시오</p>
+			<p class="meaning-left-two">문장 리듬을 위해 중첩된 인사.</p>
+				<p class="meaning-left-thr">1930년대 수필<br>“안녕강녕하시오, 그립던이여.”</p>
+		<p class="meaning-left-one">편안히 주무소서</p>
+			<p class="meaning-left-two">잠에 대한 존칭 인사.<br>"안녕히 주무세요"와 같은 의미의 정중하고 격식 있는 표현.</p>
+				<p class="meaning-left-thr">1940년대 소설<br>“이제 편안히 주무소서.”</p>
+		<p class="meaning-left-one">만강무해하시길</p>
+			<p class="meaning-left-two">‘만 가지 병 없이 평안하시길'의 축원문</p>
+				<p class="letter-part-end">조선 후기 축문.</p>
+			</div>
+
+	</section> <!--편지의 시간@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@편지의 시간-->
+
+	<section class="weatherback section-con"> <!--계절의 인사@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@계절의 인사-->
+		<h5 class="section-main">계절의 인사</h5>
+
+
+
+		<div class="section-font2">
+					<p class="meaning-left-two">계절마다 인사말이 있었다.<br>날씨의 온도와 마음의 온도가 맞닿던 언어들.</p>
+		<p class="meaning-left-one">춘서(春書)</p>
+			<p class="meaning-left-two">봄철 안부편지의 서두에 붙이던 표현.<br>‘봄 편지’ 혹은 ‘봄의 안부’라는 뜻.</p>
+				<p class="meaning-left-thr">1900년대 초 서간<br>“춘서를 올리옵니다.”</p>
+		<p class="meaning-left-one">하효(夏效)</p>
+			<p class="meaning-left-two">불교적 인사.<br>“여름 더위를 잘 이기고 계신가요.” 의미.</p>
+				<p class="meaning-left-thr">1910년대 한문혼용 서간<br>“하효를 견디심이 어떠신지.”</p>
+		<p class="meaning-left-one">추강(秋江)</p>
+			<p class="meaning-left-two">‘가을의 강가'를 뜻함.<br>안부에도 쓰임.</p>
+				<p class="meaning-left-thr">1920년대 수필<br>“추강에 배 띄우듯.”</p>
+		<p class="meaning-left-one">동림(冬林)</p>
+			<p class="meaning-left-two">‘겨울 숲’.<br>차분한 이별이나 기다림의 상징.</p>
+				<p class="meaning-left-thr">한시<br>“동림에 서리 내리도다.”</p>
+		<p class="meaning-left-one">청풍안녕(淸風安寧)</p>
+			<p class="meaning-left-two">‘맑은 바람처럼 평안하시길’의 시적 인사.</p>
+				<p class="meaning-left-thr">1930년 시문.</p>
+		<p class="meaning-left-one">조운(早雲)하시길</p>
+			<p class="meaning-left-two">‘아침 구름 같이 평온하길’의 은유적 인사.</p>
+				<p class="letter-part-end">문인서간, 1890년대.</p>
+		</div>
+	</section> <!--계절의 인사@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@계절의 인사-->
+
+	<section class="ritual-section"> <!--의례의 언어@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@의례의 언어-->
+			<div class="media-swap" data-autoplay="true">
+				
+			<img src="ritual-1.png" class="ritual1" alt="">
+				<video class="ritual-video-1" muted playsinline preload="auto">
+					<source src="ritual-1.mp4" type="video/mp4"> 
+				</video>
+			<img src="ritual-2.png" class="ritual-2" alt="">
+				<video class="ritual-video-2" muted playsinline preload="auto">
+					<source src="ritual-2.mp4" type="video/mp4"> 
+				</video>
+			<img src="ritual-2.png" class="ritual-3" alt="">
+				<video class="ritual-video-3" muted playsinline preload="auto">
+					<source src="ritual-2.mp4" type="video/mp4"> 
+				</video>
+			<img src="ritual-2.png" class="ritual-4" alt="">
+				<video class="ritual-video-4" muted playsinline preload="auto">
+					<source src="ritual-2.mp4" type="video/mp4"> 
+				</video>
+			<img src="ritual-1.png" class="ritual-5">
+			</div>
+
+	  <h6 class="ritual-h6">의례의 언어</h6>
+			<div class="section-font2">
+					<p class="ritual-p"><span>가장 격식 높고 느린 언어의 방.<br>신분과 예법의 시대를 반영한 단어들이 잠들어있다.</span></p>
+			<p class="ritual-left">강녕하소서</p>
+				<p class="ritual-left2">왕실 문체의 존칭 인사.<span class="ritual-left3">(조선왕조실록 내 다수 등장.)</span></p>
+					<p>(조선왕조실록 내 다수 등장.)</p>
+			<p class="ritual-left">안위를 묻사옵니다</p>
+				<p class="ritual-left2">‘안부를 여쭙습니다'의 격식형<span class="ritual-left3">(19세기 문집 내 표현 다수.)</span></p>
+					
+			<p class="ritual-left">오래 적조하였네</p>
+				<p class="ritual-left2">옛 인사말 중 “오랫동안 본 적이 없네" 정도의 의미.<br>격식 있는 대화 시작부에 쓰이던 표현.<span class="ritual-left3">(인사말 문헌 내 희귀 언급.)</span></p>
+					
+			<p class="ritual-left">기령안녕하옵신지요</p>
+				<p class="ritual-left2">‘몸과 나이가 평안하신지’ 존칭.<span class="ritual-left3">(조선후기 편지.)</span></p>
+
+			<p class="ritual-left">부모은덕만강하옵소서</p>
+				<p class="ritual-left2">축원의 경어체.<span class="ritual-left3">(왕실문서 인사말.)</span></p>
+
+			<p class="ritual-left">일체무사하옵시길</p>
+				<p class="ritual-end">불교적 인사.<br>‘모든 일이 무사하길’.<span class="ritual-left3">  (불경 주석문.)</span></p>
+			</div>
+	</section> <!--의례의 언어@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@의례의 언어-->
+
+	<section class="section-gradient2">
+	</section>
+
+	<footer class="section-gradient4 section-con">
+		<div>
+
+			<img src="footer-light.png" class="footer-light-1 footer-light ">
+			<img src="footer-light.png" class="footer-light-2 footer-light ">
+			<img src="footer-light.png" class="footer-light-3 footer-light ">
+
+		</div>
+		<div class="section-font2">
+		<p class="footer1">언어는 사라지지만,<br>그 자리에 감정의 잔향이 남는다.</p>
+			<p class="footer2">사라짐은 결코 ‘없어짐'이 아니라, 다른 형태의 ‘존재 방식'입니다.</p>
+		</div>
+	</footer>
+		<script>
+  const targets = document.querySelectorAll(".ritual-section");
+  const PLAY_RATIO = 0.12;
+  const state = new WeakMap();
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(async (entry) => {
+      const section = entry.target;
+
+      // ✅ NodeList -> 배열
+      const videos = Array.from(section.querySelectorAll(".ritual-video-1, .ritual-video-2, .ritual-video-3, .ritual-video-4"));
+      const posters = Array.from(section.querySelectorAll(".ritual1, .ritual-2, .ritual-3, .ritual-4"));
+
+      // ✅ 비어있는지 체크는 length로
+      if (videos.length === 0) return;
+
+      // ✅ ended 이벤트는 "비디오마다" 1번만 등록
+      videos.forEach((v, i) => {
+        if (v.dataset.endedBound) return;
+        v.dataset.endedBound = "1";
+
+        v.addEventListener("ended", () => {
+          v.style.opacity = "0";
+          v.currentTime = 0;
+
+          // 뒤 이미지 다시 보이게 (없으면 스킵)
+          if (posters[i]) posters[i].style.opacity = "1";
+        });
+      });
+
+      const shouldPlay = entry.intersectionRatio >= PLAY_RATIO;
+      const prev = state.get(section) || false;
+      if (shouldPlay === prev) return;
+      state.set(section, shouldPlay);
+
+      if (shouldPlay) {
+        // ✅ 재생 + (원하면) 뒤 이미지 살짝 남기기
+        videos.forEach((v, i) => {
+          v.style.opacity = "0.85";   // 영상 투명도 조절 (0.6~1)
+          try { v.play(); } catch(e) {}
+        });
+
+        posters.forEach((p) => {
+          p.style.opacity = "0.35";   // 뒤 이미지 남길 정도 (0~1)
+        });
+
+      } else {
+        // ✅ 화면 밖: 정지 + 원복
+        videos.forEach((v) => {
+          v.pause();
+          v.currentTime = 0;          // 이어재생 원하면 이 줄 삭제
+          v.style.opacity = "0";
+        });
+
+        posters.forEach((p) => {
+          p.style.opacity = "1";
+        });
+      }
+    });
+  }, {
+    threshold: [0, 0.12, 0.25, 0.5, 0.75, 1]
+  });
+
+  targets.forEach(t => io.observe(t));
+</script>
+
+</body>
+</html>
